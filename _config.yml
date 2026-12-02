@@ -12,7 +12,7 @@ title                    : "Hao Xiang"
 title_separator          : "-"
 name                     : &name "Hao XIANG"
 description              : &description "Hao Xiang, PhD student at UCAS and SyM Lab, SIAT. Genome mining, biosynthesis and computational approaches to natural-product discovery."
-url                      : https://Maiya19724.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : https://xianghao.cq.cn # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "Maiya19724/Maiya19724.github.io"
 

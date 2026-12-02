@@ -222,6 +222,10 @@ sup {
   position: sticky;
   top: 108px;
 }
+.profile-portrait {
+  display: block;
+  flex: none;
+}
 .profile-photo {
   width: 180px;
   aspect-ratio: 1;
@@ -251,8 +255,8 @@ sup {
   margin-top: 2px;
 }
 .profile-affiliation {
-  font-size: 12px;
-  line-height: 1.85;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--muted);
   margin-top: 17px;
 }
@@ -271,9 +275,18 @@ sup {
 }
 .profile-links {
   display: flex;
-  gap: 20px;
-  font-size: 12px;
-  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.profile-links a,
+.highlight-links a,
+.home-section-heading > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
 }
 .profile-links span {
   font-size: 10px;
@@ -284,15 +297,24 @@ sup {
 .home-content {
   min-width: 0;
 }
-.personal-intro h2,
+.personal-intro h2 {
+  max-width: 24ch;
+  font: 500 clamp(32px, 3.2vw, 46px)/1.1 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
 .home-section-heading h2 {
-  font: 500 25px/1.3 var(--serif);
+  font: 500 clamp(24px, 2.1vw, 29px)/1.25 var(--serif);
   letter-spacing: -0.025em;
 }
 .personal-intro p {
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 14px;
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.65;
+  margin-top: 12px;
+}
+.personal-intro h2 + p {
+  margin-top: 18px;
 }
 .personal-intro a {
   color: var(--blue);
@@ -302,23 +324,22 @@ sup {
 .personal-intro a:hover {
   text-decoration-color: currentColor;
 }
-.personal-intro strong {
-  font-weight: 650;
-}
 .home-section {
   margin-top: 35px;
 }
 .home-section-heading {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #bbc8ce;
 }
 .home-section-heading > a {
   color: var(--blue);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 .home-section-heading > a:hover {
@@ -326,7 +347,7 @@ sup {
 }
 .research-highlight {
   display: grid;
-  grid-template-columns: 208px minmax(0, 1fr);
+  grid-template-columns: 224px minmax(0, 1fr);
   align-items: start;
   gap: 25px;
   padding: 23px 0;
@@ -351,7 +372,7 @@ sup {
   border-color: #8daabb;
 }
 .research-visual figcaption {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
   text-align: center;
   color: var(--muted);
@@ -365,7 +386,7 @@ sup {
   gap: 8px 12px;
   align-items: baseline;
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -374,9 +395,9 @@ sup {
   font-weight: 650;
 }
 .highlight-copy h3 {
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.3;
   letter-spacing: -0.025em;
   margin-top: 8px;
 }
@@ -384,13 +405,13 @@ sup {
   text-decoration: underline;
 }
 .highlight-summary {
-  font-size: 13px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.6;
   margin-top: 10px;
-  color: var(--muted);
+  color: #465966;
 }
 .highlight-contribution {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.65;
   margin-top: 10px;
 }
@@ -400,9 +421,9 @@ sup {
 .highlight-links {
   display: flex;
   gap: 24px;
-  margin-top: 12px;
+  margin-top: 6px;
   color: var(--blue);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
 }
 .highlight-links a:hover {
@@ -1009,9 +1030,22 @@ sup {
   }
   .header-inner {
     min-height: 62px;
+    gap: 8px;
   }
   .desktop-nav {
+    margin-left: auto;
+  }
+  .desktop-nav a,
+  .mobile-nav nav .nav-publications {
     display: none;
+  }
+  .desktop-nav .nav-publications {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px;
+    color: var(--blue);
+    font-weight: 600;
   }
   .mobile-nav {
     display: block;
@@ -1019,8 +1053,9 @@ sup {
   .mobile-nav summary {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 12px;
+    gap: 7px;
+    min-height: 44px;
+    font-size: 13px;
     list-style: none;
     padding: 10px 8px;
   }
@@ -1035,7 +1070,7 @@ sup {
     position: absolute;
     left: 0;
     right: 0;
-    top: 62px;
+    top: 100%;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     padding: 14px 20px;
@@ -1047,6 +1082,7 @@ sup {
   .mobile-nav nav a {
     padding: 11px 5px;
     font-size: 14px;
+    min-height: 44px;
   }
   .mobile-nav a[aria-current] {
     color: var(--blue);
@@ -1054,6 +1090,8 @@ sup {
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
   }
+}
+@media (max-width: 900px) {
   .personal-home {
     display: block;
     padding-top: 30px;
@@ -1062,9 +1100,9 @@ sup {
   .profile-column {
     position: static;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 25px;
-    row-gap: 16px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
+    row-gap: 6px;
     align-items: center;
     padding-bottom: 24px;
     margin-bottom: 24px;
@@ -1072,13 +1110,12 @@ sup {
   }
   .profile-identity {
     display: flex;
-    gap: 20px;
+    gap: 16px;
     align-items: center;
-    grid-column: 1/-1;
+    grid-row: 1 / 3;
   }
   .profile-photo {
     width: 112px;
-    flex-shrink: 0;
   }
   .profile-name h1 {
     margin-top: 0;
@@ -1098,7 +1135,6 @@ sup {
   }
   .profile-affiliation {
     margin: 0;
-    font-size: 12px;
   }
   .profile-break {
     display: none;
@@ -1108,17 +1144,21 @@ sup {
     padding: 0;
     margin: 0;
   }
+  .profile-affiliation,
+  .profile-contact {
+    grid-column: 2;
+  }
   .profile-links {
-    margin-top: 9px;
+    margin-top: 2px;
   }
-  .personal-intro h2,
-  .home-section-heading h2 {
-    font-size: 24px;
+  .profile-links a,
+  .highlight-links a,
+  .home-section-heading > a {
+    min-height: 44px;
   }
-  .personal-intro p {
-    font-size: 14px;
-    line-height: 1.8;
-    margin-top: 12px;
+  .profile-links a,
+  .highlight-links a {
+    min-width: 44px;
   }
   .home-section {
     margin-top: 30px;
@@ -1130,6 +1170,8 @@ sup {
   .research-thumbnail {
     min-height: 144px;
   }
+}
+@media (max-width: 760px) {
   .paper-row {
     grid-template-columns: 92px minmax(0, 1fr);
     gap: 17px;
@@ -1218,11 +1260,17 @@ sup {
     padding-top: 24px;
   }
   .profile-column {
-    column-gap: 16px;
-    row-gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
   }
   .profile-identity {
-    gap: 20px;
+    grid-row: auto;
+  }
+  .profile-affiliation,
+  .profile-contact {
+    grid-column: 1;
   }
   .profile-photo {
     width: 90px;
@@ -1237,26 +1285,25 @@ sup {
   .profile-role {
     margin-top: 7px;
   }
-  .profile-affiliation {
-    font-size: 11px;
-  }
-  .profile-email {
-    font-size: 11px;
+  .profile-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 12px;
   }
   .profile-links {
-    font-size: 11px;
-    gap: 15px;
-    margin-top: 8px;
+    gap: 0 6px;
+    margin: 0;
   }
   .profile-links span {
     display: none;
   }
-  .personal-intro h2,
   .home-section-heading h2 {
     font-size: 23px;
   }
-  .home-section-heading > a {
-    font-size: 11px;
+  .home-section-heading {
+    column-gap: 10px;
   }
   .research-highlight {
     display: grid;
@@ -1278,15 +1325,6 @@ sup {
   }
   .highlight-copy h3 {
     font-size: 19px;
-  }
-  .highlight-summary {
-    font-size: 13px;
-  }
-  .highlight-meta {
-    font-size: 11px;
-  }
-  .highlight-links {
-    margin-top: 12px;
   }
   .writing-row {
     gap: 12px;
@@ -1423,22 +1461,6 @@ sup {
     display: block;
     margin-left: 0;
     font-size: 15px;
-  }
-  .profile-identity {
-    gap: 17px;
-  }
-  .profile-affiliation,
-  .profile-contact {
-    grid-column: 1/-1;
-  }
-  .profile-contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    align-items: center;
-  }
-  .profile-links {
-    margin: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
